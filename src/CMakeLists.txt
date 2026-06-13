@@ -1,4 +1,5 @@
 add_subdirectory(diagnostic_msgs)
+add_subdirectory(fixedsized_msgs)
 add_subdirectory(gazebo_msgs)
 add_subdirectory(geometry_msgs)
 add_subdirectory(lifecycle_msgs)
