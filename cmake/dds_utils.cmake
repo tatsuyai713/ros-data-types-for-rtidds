@@ -24,3 +24,27 @@ macro(COMPILE_IDL_FILES)
     endforeach(idl)
 endmacro(COMPILE_IDL_FILES)
 
+function(FILTER_FASTDDS_GENERATED_SOURCES output_var)
+    set(valid_generated_sources)
+    foreach(idl_file IN LISTS ARGN)
+        get_filename_component(idl_dir "${idl_file}" DIRECTORY)
+        get_filename_component(idl_name "${idl_file}" NAME_WE)
+        file(RELATIVE_PATH idl_rel_dir "${CMAKE_CURRENT_SOURCE_DIR}" "${idl_dir}")
+        list(APPEND valid_generated_sources
+            "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}/${idl_rel_dir}/${idl_name}.cxx"
+            "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}/${idl_rel_dir}/${idl_name}PubSubTypes.cxx")
+    endforeach()
+
+    set(filtered_sources)
+    foreach(generated_file IN LISTS ${output_var})
+        if(generated_file MATCHES "\\.cxx$")
+            list(FIND valid_generated_sources "${generated_file}" valid_index)
+            if(valid_index EQUAL -1)
+                continue()
+            endif()
+        endif()
+        list(APPEND filtered_sources "${generated_file}")
+    endforeach()
+
+    set(${output_var} "${filtered_sources}" PARENT_SCOPE)
+endfunction()

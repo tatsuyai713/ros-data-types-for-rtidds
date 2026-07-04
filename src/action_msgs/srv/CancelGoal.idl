@@ -27,4 +27,4 @@ module action_msgs
   };
 };
 
-#endif  // __action_msgs__srv__CancelGoal__idl
+#endif

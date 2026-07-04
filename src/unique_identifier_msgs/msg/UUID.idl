@@ -12,4 +12,4 @@ module unique_identifier_msgs
   };
 };
 
-#endif  // __unique_identifier_msgs__msg__UUID__idl
+#endif

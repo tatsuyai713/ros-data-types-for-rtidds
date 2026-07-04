@@ -8,7 +8,16 @@ camel_to_snake() {
 }
 snake_to_camel() {
     local input="$1"
-    echo "$input" | sed -r 's/(^|_)([a-z])/\U\2/g'
+    awk -v value="$input" 'BEGIN {
+        n = split(value, parts, "_")
+        for (i = 1; i <= n; i++) {
+            if (parts[i] == "") {
+                continue
+            }
+            printf "%s%s", toupper(substr(parts[i], 1, 1)), substr(parts[i], 2)
+        }
+        printf "\n"
+    }'
 }
 
 folder_path="$(pwd)"
@@ -18,11 +27,11 @@ find "$folder_path" -type f -name "*.h" | while read -r file_path; do
     echo "Found $file_path"
     if [[ "$file_path" != *"PubSubTypes.h"* ]]; then
 
-        file_name=$(basename $file_path)
+        file_name=$(basename "$file_path")
 
-        class_name=$(basename $file_name | cut -d'.' -f1)
+        class_name=$(basename "$file_name" | cut -d'.' -f1)
         
-        file_content=$(cat $file_path)
+        file_content=$(cat "$file_path")
 
         modified_line=$(echo "$file_content" | grep -n "#include \"${class_name}PubSubTypes.h\"")
         echo "Modified line: $modified_line"
@@ -34,23 +43,48 @@ find "$folder_path" -type f -name "*.h" | while read -r file_path; do
         fi
 
         if [ "$already_modified" = false ]; then
-            file_content=$(echo "$file_content" | sed '/#include/ i\
-#include <memory>' | sed '0,/#include <memory>/! {/#include <memory>/d}')
+            file_content=$(printf '%s\n' "$file_content" | awk '
+                BEGIN { inserted = 0; seen_memory = 0 }
+                /#include <memory>/ {
+                    if (!seen_memory) {
+                        print
+                        seen_memory = 1
+                    }
+                    next
+                }
+                /#include/ && !inserted && !seen_memory {
+                    print "#include <memory>"
+                    inserted = 1
+                    seen_memory = 1
+                }
+                { print }
+                END {
+                    if (!seen_memory) {
+                        print "#include <memory>"
+                    }
+                }
+            ')
 
 
-            # Avoid partial matches such as CancelGoal_Request when class_name is CancelGoal
-            modified_content=$(echo "$file_content" | sed "s/class ${class_name}\\b/class ${class_name} : public std::enable_shared_from_this<${class_name}>/")
+            # Avoid partial matches such as CancelGoal_Request when class_name is CancelGoal.
+            modified_content=$(printf '%s\n' "$file_content" | awk -v class_name="$class_name" '
+                !done && $0 ~ ("class[[:space:]]+" class_name "([^[:alnum:]_]|$)") {
+                    sub("class[[:space:]]+" class_name, "class " class_name " : public std::enable_shared_from_this<" class_name ">")
+                    done = 1
+                }
+                { print }
+            ')
 
-            modified_content_with_include=$(echo "$modified_content" | sed "$ a #include \"${class_name}PubSubTypes.h\"")
+            modified_content_with_include=$(printf '%s\n#include "%sPubSubTypes.h"\n' "$modified_content" "$class_name")
 
             boundary_pattern="(^|[[:space:]])class[[:space:]]+${class_name}([[:space:]]|$)"
-            modified_content_with_insert1=$(echo "$modified_content_with_include" | awk -v insert_code="            using SharedPtr = std::shared_ptr<${class_name}>;" -v pattern="$boundary_pattern" '($0 ~ pattern) {p=1} p && /public:/ {print; print insert_code; p=0} 1')
-            modified_content_with_insert2=$(echo "$modified_content_with_insert1" | awk -v insert_code="            using ConstSharedPtr = const std::shared_ptr<${class_name}>;" -v pattern="$boundary_pattern" '($0 ~ pattern) {p=1} p && /public:/ {print; print insert_code; p=0} 1')
+            modified_content_with_insert1=$(echo "$modified_content_with_include" | awk -v insert_code="            using SharedPtr = std::shared_ptr<${class_name}>;" -v pattern="$boundary_pattern" '($0 ~ pattern) {p=1} p && /public:/ {print; print insert_code; p=0; next} {print}')
+            modified_content_with_insert2=$(echo "$modified_content_with_insert1" | awk -v insert_code="            using ConstSharedPtr = const std::shared_ptr<${class_name}>;" '/using SharedPtr/ && !done {print; print insert_code; done=1; next} {print}')
 
-            echo "$modified_content_with_insert2" > $file_path
+            echo "$modified_content_with_insert2" > "$file_path"
         fi
 
-        snake_name=$(camel_to_snake $class_name)
+        snake_name=$(camel_to_snake "$class_name")
 
         directory_path=$(dirname "$file_path")
         directory_name=$(basename "$directory_path")
@@ -93,8 +127,8 @@ find "$folder_path" -type f -name "*_request.hpp" | while read -r request_file_p
         # 新しいベース名のファイルを作成
         touch "$base_name"
 
-        class_name=$(basename $base_name | cut -d'.' -f1)
-        camel_class_name=$(snake_to_camel $class_name)
+        class_name=$(basename "$base_name" | cut -d'.' -f1)
+        camel_class_name=$(snake_to_camel "$class_name")
 
         directory_path=$(dirname "$base_name")
         directory_name=$(basename "$directory_path")

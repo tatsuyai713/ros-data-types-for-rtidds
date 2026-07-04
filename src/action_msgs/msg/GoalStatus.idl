@@ -23,4 +23,4 @@ module action_msgs
   };
 };
 
-#endif  // __action_msgs__msg__GoalStatus__idl
+#endif

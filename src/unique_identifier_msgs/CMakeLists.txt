@@ -22,6 +22,7 @@ file(GLOB_RECURSE in1_files
   "${CMAKE_CURRENT_BINARY_DIR}/*.cxx"
   "${CMAKE_CURRENT_BINARY_DIR}/*.hpp"
 )
+FILTER_FASTDDS_GENERATED_SOURCES(in1_files ${Original_IDL_Files})
 
 add_custom_command(
     OUTPUT update_headers_done
@@ -64,9 +65,9 @@ include_directories("${CMAKE_CURRENT_BINARY_DIR}"
 )
 
 if(DEFINED USE_FASTDDS3)
-    target_link_libraries(unique_identifier_msgs LINK_PUBLIC -Wl,--allow-multiple-definition fastdds)
+    target_link_libraries(unique_identifier_msgs LINK_PUBLIC ${LWRCL_ALLOW_MULTIPLE_DEFINITION_LINK_FLAG} fastdds)
 else()
-    target_link_libraries(unique_identifier_msgs LINK_PUBLIC -Wl,--allow-multiple-definition fastrtps)
+    target_link_libraries(unique_identifier_msgs LINK_PUBLIC ${LWRCL_ALLOW_MULTIPLE_DEFINITION_LINK_FLAG} fastrtps)
 endif()
 
 target_include_directories(unique_identifier_msgs PUBLIC
