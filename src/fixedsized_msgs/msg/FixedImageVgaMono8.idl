@@ -18,4 +18,4 @@ struct FixedImageVgaMono8 {
 
 }; };  // module msg::fixedsized_msgs
 
-#endif  // __fixedsized_msgs__msg__FixedImageVgaMono8__idl
+#endif

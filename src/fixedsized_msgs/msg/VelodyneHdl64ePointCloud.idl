@@ -19,4 +19,4 @@ struct VelodyneHdl64ePointCloud {
 
 }; };  // module msg::fixedsized_msgs
 
-#endif  // __fixedsized_msgs__msg__VelodyneHdl64ePointCloud__idl
+#endif

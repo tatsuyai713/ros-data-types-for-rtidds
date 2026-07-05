@@ -19,4 +19,4 @@ struct HesaiAtxPointCloud {
 
 }; };  // module msg::fixedsized_msgs
 
-#endif  // __fixedsized_msgs__msg__HesaiAtxPointCloud__idl
+#endif

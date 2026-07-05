@@ -19,4 +19,4 @@ struct HesaiQt128PointCloud {
 
 }; };  // module msg::fixedsized_msgs
 
-#endif  // __fixedsized_msgs__msg__HesaiQt128PointCloud__idl
+#endif

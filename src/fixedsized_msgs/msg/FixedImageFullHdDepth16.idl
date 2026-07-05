@@ -18,4 +18,4 @@ struct FixedImageFullHdDepth16 {
 
 }; };  // module msg::fixedsized_msgs
 
-#endif  // __fixedsized_msgs__msg__FixedImageFullHdDepth16__idl
+#endif

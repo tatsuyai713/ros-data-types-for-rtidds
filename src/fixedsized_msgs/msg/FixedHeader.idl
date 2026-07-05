@@ -13,4 +13,4 @@ struct FixedHeader {
 
 }; };  // module msg::fixedsized_msgs
 
-#endif  // __fixedsized_msgs__msg__FixedHeader__idl
+#endif

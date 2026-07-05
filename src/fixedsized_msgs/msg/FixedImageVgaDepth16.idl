@@ -18,4 +18,4 @@ struct FixedImageVgaDepth16 {
 
 }; };  // module msg::fixedsized_msgs
 
-#endif  // __fixedsized_msgs__msg__FixedImageVgaDepth16__idl
+#endif

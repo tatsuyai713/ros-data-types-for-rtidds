@@ -18,4 +18,4 @@ struct FixedImageUhd4kBgr8 {
 
 }; };  // module msg::fixedsized_msgs
 
-#endif  // __fixedsized_msgs__msg__FixedImageUhd4kBgr8__idl
+#endif

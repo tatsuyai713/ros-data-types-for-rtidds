@@ -79,7 +79,7 @@ find "$folder_path" -type f -name "*.h" | while read -r file_path; do
 
             boundary_pattern="(^|[[:space:]])class[[:space:]]+${class_name}([[:space:]]|$)"
             modified_content_with_insert1=$(echo "$modified_content_with_include" | awk -v insert_code="            using SharedPtr = std::shared_ptr<${class_name}>;" -v pattern="$boundary_pattern" '($0 ~ pattern) {p=1} p && /public:/ {print; print insert_code; p=0; next} {print}')
-            modified_content_with_insert2=$(echo "$modified_content_with_insert1" | awk -v insert_code="            using ConstSharedPtr = const std::shared_ptr<${class_name}>;" '/using SharedPtr/ && !done {print; print insert_code; done=1; next} {print}')
+            modified_content_with_insert2=$(echo "$modified_content_with_insert1" | awk -v insert_code="            using ConstSharedPtr = std::shared_ptr<const ${class_name}>;" '/using SharedPtr/ && !done {print; print insert_code; done=1; next} {print}')
 
             echo "$modified_content_with_insert2" > "$file_path"
         fi

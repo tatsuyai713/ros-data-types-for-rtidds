@@ -19,4 +19,4 @@ struct OusterOs1PointCloud {
 
 }; };  // module msg::fixedsized_msgs
 
-#endif  // __fixedsized_msgs__msg__OusterOs1PointCloud__idl
+#endif

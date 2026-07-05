@@ -10,4 +10,4 @@ struct FixedString16 {
 
 }; };  // module msg::fixedsized_msgs
 
-#endif  // __fixedsized_msgs__msg__FixedString16__idl
+#endif
