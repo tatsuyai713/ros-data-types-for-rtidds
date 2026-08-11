@@ -1,4 +1,19 @@
-# ROS Data Types
+# ROS Data Types for RTI Connext DDS
+
+This fork generates the ROS 2-compatible type libraries used by lwrcl's
+`rtidds` backend. It targets the RTI Connext DDS Modern C++ API and preserves
+the ROS-style public-field and `SharedPtr` API exposed by the other lwrcl
+backends.
+
+Before configuring, source the environment script for the installed RTI
+target architecture:
+
+```bash
+source "$NDDSHOME/resource/scripts/rtisetenv_x64Linux4gcc7.3.0.bash"
+cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/opt/rtidds-libs
+cmake --build build -j
+cmake --install build
+```
 
 This repository contains a rich set of ROS data types in
 [OMG IDL](https://www.omg.org/spec/IDL) format. These types enable you to
