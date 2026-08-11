@@ -15,6 +15,25 @@ cmake --build build -j
 cmake --install build
 ```
 
+## RTI writer loans and shared memory
+
+Before invoking `rtiddsgen`, the build classifies every IDL file and its
+included dependencies. Fixed-size object graphs are generated with
+`@transfer_mode(SHMEM_REF)`, which enables RTI Modern C++
+`DataWriter::get_loan()` and zero-copy transfer over shared memory. Types that
+contain `string`, `wstring`, or `sequence` are generated normally because RTI
+does not permit `SHMEM_REF` on variable-size plain C++ types. They can still
+use RTI's ordinary shared-memory transport, with serialization and a transport
+buffer copy.
+
+RTI mutable FlatData can represent variable-size data in a loaned serialized
+buffer, but its Builder/Offset C++ API is not source-compatible with the
+ROS-style public fields and STL containers provided by this repository.
+
+Applications using the generated SHMEM_REF TypePlugins must link
+`nddsmetp` in addition to `nddscpp2`, `nddsc`, and `nddscore`; the CMake targets
+in this repository provide that dependency automatically.
+
 This repository contains a rich set of ROS data types in
 [OMG IDL](https://www.omg.org/spec/IDL) format. These types enable you to
 create native DDS applications capable of interoperating with ROS 2
