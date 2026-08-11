@@ -10,7 +10,9 @@ macro(COMPILE_IDL _idl_file)
     get_filename_component(_pkg "${_pkg_dir}" NAME)
     set(_workingdir "${CMAKE_CURRENT_BINARY_DIR}/${_pkg}/${_kind}")
     file(MAKE_DIRECTORY "${_workingdir}")
-    set(_prepared_idl "${_workingdir}/prepared/${_idl}.idl")
+    # Keep generator inputs outside each package's installed generated tree.
+    set(_prepared_idl
+        "${CMAKE_BINARY_DIR}/rtidds_prepared/${_pkg}/${_kind}/${_idl}.idl")
     execute_process(
       COMMAND "${Python3_EXECUTABLE}"
           "${RTIDDS_PREPARE_IDL_SCRIPT}"
