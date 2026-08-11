@@ -15,6 +15,7 @@ macro(COMPILE_IDL _idl_file)
       execute_process(
         COMMAND "${RTIDDSGEN_EXECUTABLE}"
             -language C++11
+            -unboundedSupport
             -create typefiles
             -replace
             -I "${_source_root}"
