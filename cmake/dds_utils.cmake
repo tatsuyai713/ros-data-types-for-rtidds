@@ -1,3 +1,6 @@
+set(RTIDDS_PREPARE_IDL_SCRIPT
+    "${CMAKE_CURRENT_LIST_DIR}/../scripts/prepare_rtidds_idl.py")
+
 macro(COMPILE_IDL _idl_file)
     get_filename_component(_idl "${_idl_file}" NAME_WE)
     get_filename_component(_idl_dir "${_idl_file}" DIRECTORY)
@@ -7,8 +10,23 @@ macro(COMPILE_IDL _idl_file)
     get_filename_component(_pkg "${_pkg_dir}" NAME)
     set(_workingdir "${CMAKE_CURRENT_BINARY_DIR}/${_pkg}/${_kind}")
     file(MAKE_DIRECTORY "${_workingdir}")
+    set(_prepared_idl "${_workingdir}/prepared/${_idl}.idl")
+    execute_process(
+      COMMAND "${Python3_EXECUTABLE}"
+          "${RTIDDS_PREPARE_IDL_SCRIPT}"
+          "${_idl_file}"
+          "${_prepared_idl}"
+          --include "${_source_root}"
+          --include "${_pkg_dir}"
+          --include "${_idl_dir}"
+      RESULT_VARIABLE _prepare_result
+      COMMAND_ECHO STDOUT)
+    if(NOT _prepare_result EQUAL 0)
+        message(FATAL_ERROR "Failed to prepare ${_idl_file} for rtiddsgen")
+    endif()
     if(EXISTS "${_workingdir}/${_idl}.cxx" AND
-       EXISTS "${_workingdir}/${_idl}Plugin.cxx")
+       EXISTS "${_workingdir}/${_idl}Plugin.cxx" AND
+       NOT "${_prepared_idl}" IS_NEWER_THAN "${_workingdir}/${_idl}.cxx")
         message(STATUS "Using cached RTI DDS generated type ${_pkg}/${_kind}/${_idl}")
         set(_rtiddsgen_result 0)
     else()
@@ -20,8 +38,9 @@ macro(COMPILE_IDL _idl_file)
             -replace
             -I "${_source_root}"
             -I "${_pkg_dir}"
+            -I "${_idl_dir}"
             -d "${_workingdir}"
-            "${_idl_file}"
+            "${_prepared_idl}"
         RESULT_VARIABLE _rtiddsgen_result
         COMMAND_ECHO STDOUT)
     endif()

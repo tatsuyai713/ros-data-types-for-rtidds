@@ -16,6 +16,7 @@ if(NOT CONNEXTDDS_ARCH)
 endif()
 
 find_program(RTIDDSGEN_EXECUTABLE rtiddsgen HINTS "${NDDSHOME}/bin" REQUIRED)
+find_package(Python3 COMPONENTS Interpreter REQUIRED)
 include_directories(
     "${NDDSHOME}/include"
     "${NDDSHOME}/include/ndds"
@@ -26,7 +27,7 @@ add_compile_definitions(RTI_UNIX RTI_LINUX)
 # Keep the existing per-package CMake files backend-neutral by satisfying
 # their historical transport target names with the RTI Modern C++ runtime.
 add_library(fastrtps INTERFACE)
-target_link_libraries(fastrtps INTERFACE nddscpp2 nddsc nddscore dl m pthread rt)
+target_link_libraries(fastrtps INTERFACE nddsmetp nddscpp2 nddsc nddscore dl m pthread rt)
 add_library(fastdds INTERFACE)
 target_link_libraries(fastdds INTERFACE fastrtps)
 add_library(fastcdr INTERFACE)
