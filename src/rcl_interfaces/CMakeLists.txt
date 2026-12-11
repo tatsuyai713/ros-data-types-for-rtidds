@@ -4,7 +4,7 @@ project(rcl_interfaces VERSION 1.0.0 LANGUAGES CXX)
 
 include(${PROJECT_SOURCE_DIR}/../../cmake/dds_utils.cmake)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-error=deprecated-declarations -Wno-error=unused-result -Wnon-virtual-dtor -ggdb -MMD -MP -fPIC -fno-strict-aliasing -Wall -W -Wpointer-arith -D_GNU_SOURCE")
@@ -61,7 +61,7 @@ include_directories("${CMAKE_CURRENT_BINARY_DIR}"
   "${CMAKE_CURRENT_BINARY_DIR}/../tf2_msgs"
   "${CMAKE_CURRENT_BINARY_DIR}/../trajectory_msgs"
   "${CMAKE_CURRENT_BINARY_DIR}/../visualization_msgs"
-  "${CMAKE_CURRENT_BINARY_DIR}/../rcl_insterfaces"
+  "${CMAKE_CURRENT_BINARY_DIR}/../rcl_interfaces"
   ${PROJECT_BINARY_DIR}
 )
 
