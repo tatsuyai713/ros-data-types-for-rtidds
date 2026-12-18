@@ -1,0 +1,16 @@
+// std_msgs/srv/Trigger_Response is not an interface of ROS 2 Jazzy.
+// It is written in the same layout as the IDL that rosidl_adapter generates.
+
+#ifndef __std_msgs__srv__Trigger_Response__idl
+#define __std_msgs__srv__Trigger_Response__idl
+
+module std_msgs {
+  module srv {
+    struct Trigger_Response {
+      boolean success;
+      string message;
+    };
+  };
+};
+
+#endif  // __std_msgs__srv__Trigger_Response__idl

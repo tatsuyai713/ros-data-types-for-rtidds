@@ -1,0 +1,15 @@
+// std_msgs/srv/Trigger_Request is not an interface of ROS 2 Jazzy.
+// It is written in the same layout as the IDL that rosidl_adapter generates.
+
+#ifndef __std_msgs__srv__Trigger_Request__idl
+#define __std_msgs__srv__Trigger_Request__idl
+
+module std_msgs {
+  module srv {
+    struct Trigger_Request {
+      uint8 structure_needs_at_least_one_member;
+    };
+  };
+};
+
+#endif  // __std_msgs__srv__Trigger_Request__idl

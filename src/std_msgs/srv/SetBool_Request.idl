@@ -1,0 +1,15 @@
+// std_msgs/srv/SetBool_Request is not an interface of ROS 2 Jazzy.
+// It is written in the same layout as the IDL that rosidl_adapter generates.
+
+#ifndef __std_msgs__srv__SetBool_Request__idl
+#define __std_msgs__srv__SetBool_Request__idl
+
+module std_msgs {
+  module srv {
+    struct SetBool_Request {
+      boolean data;
+    };
+  };
+};
+
+#endif  // __std_msgs__srv__SetBool_Request__idl
