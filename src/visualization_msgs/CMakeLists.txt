@@ -70,7 +70,7 @@ if(DEFINED USE_FASTDDS3)
 else()
     target_link_libraries(visualization_msgs LINK_PUBLIC ${LWRCL_ALLOW_MULTIPLE_DEFINITION_LINK_FLAG} fastrtps)
 endif()
-target_link_libraries(visualization_msgs LINK_PUBLIC ${LWRCL_ALLOW_MULTIPLE_DEFINITION_LINK_FLAG} builtin_interfaces geometry_msgs std_msgs)
+target_link_libraries(visualization_msgs LINK_PUBLIC ${LWRCL_ALLOW_MULTIPLE_DEFINITION_LINK_FLAG} builtin_interfaces geometry_msgs sensor_msgs std_msgs)
 
 target_include_directories(visualization_msgs PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>
