@@ -25,6 +25,23 @@ def camel_to_snake(name: str) -> str:
     return re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", value).lower()
 
 
+def patch_public_structs(text: str) -> str:
+    """rtiddsgen 4.7 emits public structs. Keep their native loan layout intact."""
+    def aliases(match: re.Match) -> str:
+        name = match.group(1)
+        return (match.group(0)
+                + f"\n            using SharedPtr = std::shared_ptr<{name}>;"
+                + f"\n            using ConstSharedPtr = std::shared_ptr<const {name}>;\n")
+
+    patched = re.sub(
+        r"\bstruct\s+NDDSUSERDllExport\s+(\w+)\s*\{(?!\s*using SharedPtr\b)",
+        aliases, text,
+    )
+    if patched != text and "#include <memory>" not in patched:
+        patched = patched.replace("#include ", "#include <memory>\n#include ", 1)
+    return patched
+
+
 def patch_class(path: Path, class_name: str) -> list[str]:
     text = path.read_text()
     match = re.search(
@@ -181,7 +198,10 @@ def main() -> int:
 
     all_fields: set[str] = set()
     for header in root.rglob("*_rtidds.hpp"):
-        generated_text = header.read_text()
+        original = header.read_text()
+        generated_text = patch_public_structs(original)
+        if generated_text != original:
+            header.write_text(generated_text)
         class_names = re.findall(
             r"\bclass\s+(?:NDDSUSERDllExport\s+)?(\w+)\s*(?:[^;{]*)\{",
             generated_text,
